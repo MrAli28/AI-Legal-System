@@ -1,0 +1,8 @@
+pypdf==6.0.0
+python-docx==1.2.0
+requests==2.32.5
+
+# Optional: Multilingual embedding retrieval for Urdu/Roman Urdu.
+# NOTE: This pulls PyTorch and can be very large on Windows.
+sentence-transformers==5.0.0
+numpy==2.2.6

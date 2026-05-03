@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Legal Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="bg-[#F8F9FA] text-slate-800 font-sans h-screen flex overflow-hidden">
+    <div class="app-container w-full h-full flex">
+      <!-- Sidebar -->
+      <aside class="w-[280px] bg-white border-r border-slate-200 flex flex-col shrink-0">
+        <div class="p-8 pb-4 flex items-center gap-3">
+          <div class="bg-[#1E5D3F] text-white p-2.5 rounded-xl shadow-lg shadow-emerald-900/10">
+            <i class="fa-solid fa-scale-balanced text-2xl"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-xl leading-tight tracking-tight">AI Legal Companion</h1>
+            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Your Right. Our Support.</p>
+          </div>
+        </div>
+
+        <nav class="flex-1 px-5 mt-6 space-y-1.5 overflow-y-auto">
+          <a
+            href="#"
+                data-nav="home"
+            class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl bg-[#1E5D3F] text-white transition-all shadow-md shadow-emerald-900/10"
+          >
+            <i class="fa-solid fa-house w-5 text-base"></i>
+            <span class="text-[14px] font-bold">Home</span>
+          </a>
+          <a
+            href="#"
+                data-nav="ask"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-comment-dots w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">Ask Legal AI</span>
+          </a>
+          <a
+            href="#"
+                data-nav="cases"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-folder w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">My Cases</span>
+          </a>
+          <a
+            href="#"
+                data-nav="guide"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-book-open w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">Legal Guide</span>
+          </a>
+          <a
+            href="#"
+                data-nav="rights"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-user-shield w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">Know Your Rights</span>
+          </a>
+          <a
+            href="#"
+                data-nav="saved"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-bookmark w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">Saved Chats</span>
+          </a>
+          <div class="h-px bg-slate-100 my-6 mx-4"></div>
+          <a
+            href="#"
+                data-nav="help"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-circle-question w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">Help &amp; Support</span>
+          </a>
+          <a
+            href="#"
+                data-nav="about"
+            class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 transition-all group"
+          >
+            <i class="fa-solid fa-circle-info w-5 text-base group-hover:text-[#1E5D3F]"></i>
+            <span class="text-[14px] font-bold">About</span>
+          </a>
+        </nav>
+
+            <!-- Upload sidebar removed per configuration -->
+
+        <div class="p-6">
+          <div class="bg-[#1E5D3F] rounded-[24px] p-6 text-white relative overflow-hidden group shadow-xl shadow-emerald-900/20">
+            <div class="relative z-10">
+              <i class="fa-solid fa-scale-balanced text-2xl mb-4 p-2 bg-emerald-800/50 rounded-lg"></i>
+              <h3 class="font-bold text-lg mb-1">Justice is for Everyone</h3>
+              <p class="text-[11px] text-emerald-100/70 font-medium mb-4">Powered by AI for a better Pakistan</p>
+              <div class="flex items-center">
+                <img
+                  src="https://flagcdn.com/w20/pk.png"
+                  alt="Pakistan Flag"
+                  class="h-3.5 mr-2 rounded-sm ring-1 ring-white/20"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 flex flex-col h-full relative bg-white overflow-hidden">
+        <!-- Navbar -->
+        <header class="h-20 flex items-center justify-between px-10 shrink-0 border-b border-slate-50">
+          <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full ring-1 ring-slate-100">
+            <button
+              id="lang-en"
+              data-lang="en"
+              class="px-6 py-2 rounded-full text-xs font-bold bg-[#1E5D3F] text-white shadow-md shadow-emerald-900/10"
+              type="button"
+            >
+              English
+            </button>
+            <button
+              id="lang-ur"
+              data-lang="ur"
+              class="px-6 py-2 rounded-full text-xs font-bold text-slate-400 hover:bg-white hover:text-slate-900 transition-all"
+              type="button"
+            >
+              اردو
+            </button>
+            <button
+              id="lang-roman"
+              data-lang="roman_ur"
+              class="px-6 py-2 rounded-full text-xs font-bold text-slate-400 hover:bg-white hover:text-slate-900 transition-all"
+              type="button"
+            >
+              Roman Urdu
+            </button>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <button
+              id="voice-mode-toggle"
+              class="flex items-center gap-2.5 px-6 py-2.5 border border-slate-100 rounded-full text-xs font-bold text-slate-600 hover:bg-slate-50 hover:border-emerald-100 transition-all shadow-sm"
+              type="button"
+            >
+              <i class="fa-solid fa-microphone text-[#1E5D3F] text-base"></i>
+              Voice Mode
+            </button>
+            <div class="relative pl-6 border-l border-slate-100">
+              <!-- Single Create Account button (no guest uploads in dropdown) -->
+              <button id="create-account-btn" type="button" class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#1E5D3F] text-white shadow-md">
+                <i class="fa-solid fa-user-plus"></i>
+                <span class="text-sm font-bold">Create Account</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Chat + Right Panel -->
+        <div class="flex-1 flex overflow-hidden">
+          <!-- Chat Column -->
+          <div class="flex-1 flex flex-col bg-white overflow-hidden border-r border-slate-50">
+            <div id="chat-messages" class="flex-1 overflow-y-auto px-12 py-10 space-y-10 scroll-smooth">
+              <div class="py-4">
+                <h2 id="main-title" class="text-[32px] font-extrabold text-[#1e293b] leading-tight">How can I help you today?</h2>
+                <p id="main-subtitle" class="text-slate-400 font-medium text-lg mt-2">Ask any legal question in simple words...</p>
+              </div>
+
+              <div id="messages-list" class="space-y-8"></div>
+
+              <!-- About content (shown when clicking About in sidebar) -->
+              <section id="about-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                      <i class="fa-solid fa-building text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900">About Our Company</h3>
+                      <p class="text-[12px] font-bold text-slate-400">AI Legal Companion</p>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                    We are building an AI-powered legal companion focused on Pakistan — to help people understand their
+                    rights, simplify legal information, and guide them with clear next steps.
+                  </p>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                      <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                        <i class="fa-regular fa-bullseye text-lg"></i>
+                      </div>
+                      <h3 class="text-lg font-extrabold text-slate-900">Our Aim</h3>
+                    </div>
+                    <ul class="space-y-3">
+                      <li class="flex items-start gap-3 text-sm text-slate-700 font-medium leading-relaxed">
+                        <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i>
+                        Provide easy-to-understand legal guidance in simple language.
+                      </li>
+                      <li class="flex items-start gap-3 text-sm text-slate-700 font-medium leading-relaxed">
+                        <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i>
+                        Help users find relevant law references and next steps.
+                      </li>
+                      <li class="flex items-start gap-3 text-sm text-slate-700 font-medium leading-relaxed">
+                        <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i>
+                        Make legal support more accessible for everyone.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                      <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                        <i class="fa-solid fa-people-group text-lg"></i>
+                      </div>
+                      <h3 class="text-lg font-extrabold text-slate-900">Our Team</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="mohammad%20faheem.jpeg" alt="Mohammad Faheem" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Mohammad Faheem</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">Co-Founder</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">Product vision & legal workflow.</p>
+                        </div>
+                      </div>
+
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="WhatsApp%20Image%202026-04-18%20at%2012.22.27%20PM.jpeg" alt="Arfa Rehman" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Arfa Rehman</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">CEO</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">Sections, references, and accuracy.</p>
+                        </div>
+                      </div>
+
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="WhatsApp%20Image%202026-04-18%20at%2012.27.04%20AM.jpeg" alt="Ilyan Khan" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Ilyan Khan</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">Engineering</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">Backend, RAG, and UI integration.</p>
+                        </div>
+                      </div>
+
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="WhatsApp%20Image%202026-04-27%20at%206.10.01%20PM.jpeg" alt="Syeda Madina Fatima" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Syeda Madina Fatima</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">UI/UX</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">UX, layout, and accessibility.</p>
+                        </div>
+                      </div>
+
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="WhatsApp%20Image%202026-04-17%20at%209.11.33%20PM.jpeg" alt="Abdullah Bin Irshad" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Abdullah Bin Irshad</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">Data & QA</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">Testing, quality checks, and datasets.</p>
+                        </div>
+                      </div>
+
+                      <div class="border border-slate-100 rounded-2xl p-4 bg-white shadow-sm flex items-start gap-4">
+                        <img src="WhatsApp%20Image%202026-04-18%20at%203.33.33%20PM.jpeg" alt="Fayaz Ali" class="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-50 shrink-0" />
+                        <div class="min-w-0 flex-1">
+                          <p class="text-base font-extrabold text-slate-900 leading-tight">Fayaz Ali</p>
+                          <p class="text-[12px] font-bold text-emerald-700 mt-1">Operations</p>
+                          <p class="text-[12px] text-slate-600 font-medium mt-2">Support, coordination, and rollouts.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 mt-4 font-medium">
+                      You can replace these placeholder avatars with your real team photos in the <span class="font-bold">assets/</span> folder.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Help & Support content (shown when clicking Help & Support in sidebar) -->
+              <section id="help-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                      <i class="fa-solid fa-headset text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900">Help &amp; Support</h3>
+                      <p class="text-[12px] font-bold text-slate-400">We’re here to help</p>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                    If you have any issues, feedback, or want to report a problem, contact us on email:
+                  </p>
+
+                  <div class="mt-5 p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100 flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Support Email</p>
+                      <p class="text-base font-extrabold text-slate-900 truncate">wanifaheem948@gmail.com</p>
+                    </div>
+                    <a
+                      href="mailto:wanifaheem948@gmail.com"
+                      class="px-5 py-2.5 rounded-full bg-[#1E5D3F] text-white text-xs font-extrabold hover:bg-[#15452d] transition-colors shrink-0"
+                    >
+                      Email Us
+                    </a>
+                  </div>
+
+                  <p class="text-[11px] text-slate-400 mt-5 font-medium">
+                    Note: This app provides general legal information, not professional legal advice.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Legal Guide content (shown when clicking Legal Guide in sidebar) -->
+              <section id="guide-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                      <i class="fa-solid fa-book-open text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900">Legal Guide</h3>
+                      <p class="text-[12px] font-bold text-slate-400">Step-by-step legal guidance</p>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                    This section helps you understand common legal processes in plain language. Start with the topic below that matches your issue.
+                  </p>
+
+                  <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-100">
+                      <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Criminal process</p>
+                      <p class="text-base font-extrabold text-slate-900 mt-2">FIR, bail, arrest, and police procedure</p>
+                      <p class="text-sm text-slate-600 font-medium mt-2">Learn what to ask for, what to keep, and which documents matter first.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-100">
+                      <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Court basics</p>
+                      <p class="text-base font-extrabold text-slate-900 mt-2">How to file, appear, and follow up</p>
+                      <p class="text-sm text-slate-600 font-medium mt-2">Understand filing, dates, notices, and the next steps after hearing.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-100">
+                      <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Documents</p>
+                      <p class="text-base font-extrabold text-slate-900 mt-2">What to keep ready</p>
+                      <p class="text-sm text-slate-600 font-medium mt-2">CNIC, FIR copy, notices, receipts, screenshots, and witness details.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-100">
+                      <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Next action</p>
+                      <p class="text-base font-extrabold text-slate-900 mt-2">Ask a question to get a tailored guide</p>
+                      <p class="text-sm text-slate-600 font-medium mt-2">Type the issue and the chatbot will point you to the relevant law section.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Know Your Rights content (shown when clicking Know Your Rights in sidebar) -->
+              <section id="rights-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                      <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900">Know Your Rights</h3>
+                      <p class="text-[12px] font-bold text-slate-400">Quick rights overview</p>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                    Use this page when you need fast answers about your legal protections. These are general rights-focused reminders, not legal advice.
+                  </p>
+
+                  <div class="mt-6 space-y-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+                      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                      </div>
+                      <div>
+                        <p class="text-base font-extrabold text-slate-900">Right to fair process</p>
+                        <p class="text-sm text-slate-600 font-medium mt-1">You should be informed of the case against you and given the chance to respond.</p>
+                      </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+                      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-handcuffs"></i>
+                      </div>
+                      <div>
+                        <p class="text-base font-extrabold text-slate-900">If arrested</p>
+                        <p class="text-sm text-slate-600 font-medium mt-1">Ask for the reason, keep calm, and note the time, place, and officer details.</p>
+                      </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+                      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-file-signature"></i>
+                      </div>
+                      <div>
+                        <p class="text-base font-extrabold text-slate-900">Keep proof</p>
+                        <p class="text-sm text-slate-600 font-medium mt-1">Save receipts, notices, screenshots, and names of people who saw what happened.</p>
+                      </div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
+                      <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shrink-0 border border-slate-100">
+                        <i class="fa-solid fa-circle-question"></i>
+                      </div>
+                      <div>
+                        <p class="text-base font-extrabold text-slate-900">Need help fast?</p>
+                        <p class="text-sm text-slate-600 font-medium mt-1">Ask in Urdu, Roman Urdu, or English and the chatbot will point you to the relevant law reference.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Saved Chats content (shown when clicking Saved Chats in sidebar) -->
+              <section id="saved-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                        <i class="fa-solid fa-bookmark text-lg"></i>
+                      </div>
+                      <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Saved Chats</h3>
+                        <p class="text-[12px] font-bold text-slate-400">Your saved conversations...</p>
+                      </div>
+                    </div>
+
+                    <button
+                      id="saved-new-chat-btn"
+                      type="button"
+                      class="px-5 py-2.5 rounded-full bg-[#1E5D3F] text-white text-xs font-extrabold hover:bg-[#15452d] transition-colors shrink-0"
+                    >
+                      New Chat
+                    </button>
+                  </div>
+
+                  <div id="saved-empty" class="p-6 rounded-2xl bg-slate-50 border border-slate-100 text-sm text-slate-600 font-medium">
+                    No saved chats yet. Start chatting and it will save automatically.
+                  </div>
+
+                  <div id="saved-list" class="hidden mt-6 space-y-4"></div>
+                </div>
+              </section>
+
+              <!-- My Cases content (shown when clicking My Cases in sidebar) -->
+              <section id="cases-content" class="hidden">
+                <div class="bg-white border border-slate-100 rounded-[28px] p-8 shadow-sm">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#1E5D3F]">
+                      <i class="fa-solid fa-folder-open text-lg"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-extrabold text-slate-900">My Cases</h3>
+                      <p class="text-[12px] font-bold text-slate-400">Track your legal matters in one place</p>
+                    </div>
+                  </div>
+
+                  <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                    This section shows your case records. Each card explains the case type, current status, last update, and the next step you should take.
+                  </p>
+
+                  <div class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">What the data means</p>
+                    <ul class="mt-3 space-y-2 text-sm text-slate-700 font-medium">
+                      <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i><span><span class="font-extrabold">Status</span> = where your case currently stands.</span></li>
+                      <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i><span><span class="font-extrabold">Last update</span> = the most recent activity or note.</span></li>
+                      <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1"></i><span><span class="font-extrabold">Next step</span> = the recommended action to move forward.</span></li>
+                    </ul>
+                  </div>
+
+                  <div id="cases-empty" class="hidden mt-6 p-6 rounded-2xl bg-slate-50 border border-slate-100 text-sm text-slate-600 font-medium">
+                    No cases yet.
+                  </div>
+
+                  <div id="cases-list" class="mt-6 space-y-4"></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Input Area -->
+            <div class="px-12 pb-10 pt-4 bg-white">
+              <div class="flex flex-wrap gap-2.5 mb-6 justify-center">
+                <button
+                  class="suggestion-btn px-5 py-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:border-emerald-100 hover:text-[#1E5D3F] transition-all"
+                  type="button"
+                >
+                  What is bail?
+                </button>
+                <button
+                  class="suggestion-btn px-5 py-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:border-emerald-100 hover:text-[#1E5D3F] transition-all"
+                  type="button"
+                >
+                  How to file a complaint?
+                </button>
+                <button
+                  class="suggestion-btn px-5 py-2.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 hover:bg-emerald-50 hover:border-emerald-100 hover:text-[#1E5D3F] transition-all"
+                  type="button"
+                >
+                  What is my right in arrest?
+                </button>
+                <button
+                  class="w-10 h-10 flex items-center justify-center rounded-2xl bg-slate-50 border border-slate-100 text-slate-400 hover:bg-emerald-50 hover:text-[#1E5D3F] transition-all"
+                  type="button"
+                  aria-label="Refresh suggestions"
+                  id="new-chat-btn"
+                >
+                  <i class="fa-solid fa-rotate-right"></i>
+                </button>
+              </div>
+
+              <div class="max-w-[1000px] mx-auto">
+                <div
+                  class="relative flex items-center gap-4 bg-[#f8fafc] border border-slate-100 rounded-[32px] p-2 pl-6 focus-within:ring-2 focus-within:ring-[#1E5D3F]/10 focus-within:border-[#1E5D3F] transition-all shadow-sm"
+                >
+                  <textarea
+                    id="user-input"
+                    rows="1"
+                    class="flex-1 bg-transparent border-none focus:ring-0 resize-none py-4 text-sm font-medium text-slate-700 placeholder:text-slate-400"
+                    placeholder="Type your question here..."
+                  ></textarea>
+                  <div class="flex items-center gap-2.5 pr-1">
+                      <div id="attachment-preview" class="hidden items-center gap-2 pr-2">
+                        <!-- Filled dynamically: filename or image preview and a remove button -->
+                      </div>
+
+                      <button
+                      class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-[#1E5D3F] transition-colors"
+                      type="button"
+                      aria-label="Attach"
+                    >
+                      <i class="fa-solid fa-paperclip text-lg"></i>
+                    </button>
+                    <button
+                      id="mic-record-btn"
+                      class="w-12 h-12 flex items-center justify-center bg-slate-200 text-slate-500 rounded-full hover:bg-slate-300 transition-all"
+                      type="button"
+                      aria-label="Microphone"
+                    >
+                      <i class="fa-solid fa-microphone text-lg"></i>
+                    </button>
+
+                    <div id="voice-confirm" class="hidden items-center gap-2 ml-2">
+                      <span id="voice-confirm-text" class="text-sm text-slate-500">Send voice input?</span>
+                      <button id="voice-confirm-send" class="px-3 py-1 rounded-full bg-[#1E5D3F] text-white text-xs font-bold">Send</button>
+                      <button id="voice-confirm-cancel" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Edit</button>
+                    </div>
+                    <button
+                      id="send-btn"
+                      class="w-12 h-12 flex items-center justify-center bg-[#1E5D3F] text-white rounded-full hover:bg-[#15452d] shadow-lg shadow-emerald-900/20 active:scale-95 disabled:opacity-30 transition-all"
+                      type="button"
+                      disabled
+                      aria-label="Send"
+                    >
+                      <i class="fa-solid fa-paper-plane text-lg"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/60 px-4 py-3">
+                  <div>
+                    <p class="text-sm font-extrabold text-slate-800">Create account and add profile photo</p>
+                    <p class="text-[12px] font-medium text-slate-500 mt-0.5">Use the same quick flow from the chat box.</p>
+                  </div>
+                  <button id="inline-create-account-btn" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-[#1E5D3F] text-white text-sm font-bold hover:bg-[#15452d] transition-colors">
+                    Create Account
+                  </button>
+                </div>
+                <p class="text-[11px] text-center text-slate-400 mt-6 font-medium">
+                  Disclaimer: This AI provides general legal information, not professional legal advice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar -->
+          <div id="right-sidebar" class="w-[380px] bg-white overflow-y-auto shrink-0 p-8 hidden lg:block border-l border-slate-100">
+            <section class="mb-10">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-book-bookmark text-[#1E5D3F] text-lg"></i>
+                  <h3 class="font-extrabold text-[15px] text-[#1e293b]">Legal References</h3>
+                </div>
+                <a href="#" class="text-[11px] font-extrabold text-[#1E5D3F] uppercase tracking-wider hover:underline">View All</a>
+              </div>
+
+              <div id="refs-tabs" class="flex gap-6 border-b border-slate-100 mb-6">
+                <button data-cat="law_sections" class="pb-3 text-xs font-extrabold text-[#1E5D3F] border-b-2 border-[#1E5D3F]" type="button">
+                  Law Sections
+                </button>
+                <button
+                  data-cat="case_law"
+                  class="pb-3 text-xs font-bold text-slate-400 border-b-2 border-transparent hover:text-slate-600 transition-colors"
+                  type="button"
+                >
+                  Case Laws
+                </button>
+                <button
+                  data-cat="constitution"
+                  class="pb-3 text-xs font-bold text-slate-400 border-b-2 border-transparent hover:text-slate-600 transition-colors"
+                  type="button"
+                >
+                  Constitution
+                </button>
+              </div>
+
+              <div id="legal-references-list" class="space-y-4">
+                <div class="group p-5 rounded-2xl bg-emerald-50/30 border border-emerald-100 hover:border-emerald-200 transition-all cursor-pointer shadow-sm shadow-emerald-900/5">
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-extrabold text-[13px] text-slate-800">CrPC Section 154</h4>
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shadow-sm transform group-hover:scale-110 transition-all">
+                      <i class="fa-regular fa-file-lines text-lg"></i>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-medium line-clamp-2 mb-3 leading-relaxed">
+                    Information in cognizable cases and power to police to investigate.
+                  </p>
+                  <span class="text-[11px] font-extrabold text-[#1E5D3F] flex items-center gap-2 group-hover:gap-3 transition-all uppercase tracking-wider"
+                    >Read More <i class="fa-solid fa-arrow-right"></i
+                  ></span>
+                </div>
+
+                <div class="group p-5 rounded-2xl bg-slate-50/50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all cursor-pointer shadow-sm">
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-extrabold text-[13px] text-slate-800">CrPC Section 156(3)</h4>
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shadow-sm transform group-hover:scale-110 transition-all">
+                      <i class="fa-regular fa-file-lines text-lg"></i>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-medium line-clamp-2 mb-3 leading-relaxed">
+                    Magistrate's power to order investigation by police.
+                  </p>
+                  <span class="text-[11px] font-extrabold text-[#1E5D3F] flex items-center gap-2 group-hover:gap-3 transition-all uppercase tracking-wider"
+                    >Read More <i class="fa-solid fa-arrow-right"></i
+                  ></span>
+                </div>
+
+                <div class="group p-5 rounded-2xl bg-slate-50/50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all cursor-pointer shadow-sm">
+                  <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-extrabold text-[13px] text-slate-800">Article 4 &amp; 10 - Constitution</h4>
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E5D3F] shadow-sm transform group-hover:scale-110 transition-all">
+                      <i class="fa-solid fa-building-columns text-lg"></i>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-slate-500 font-medium line-clamp-2 mb-3 leading-relaxed">
+                    Right to be dealt with in accordance with law &amp; right to fair trial.
+                  </p>
+                  <span class="text-[11px] font-extrabold text-[#1E5D3F] flex items-center gap-2 group-hover:gap-3 transition-all uppercase tracking-wider"
+                    >Read More <i class="fa-solid fa-arrow-right"></i
+                  ></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="mb-10">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-timeline text-[#1E5D3F] text-lg"></i>
+                  <h3 class="font-extrabold text-[15px] text-[#1e293b]">Similar Case Timeline</h3>
+                </div>
+                <a href="#" class="text-[11px] font-extrabold text-[#1E5D3F] uppercase tracking-wider hover:underline">View All</a>
+              </div>
+
+              <div class="relative pl-8 space-y-8 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-100">
+                <div class="relative group cursor-default">
+                  <div class="absolute -left-[27px] top-1.5 w-4 h-4 rounded-full bg-[#1E5D3F] border-4 border-white ring-1 ring-[#1E5D3F] group-hover:scale-125 transition-transform z-10"></div>
+                  <span class="text-[11px] font-extrabold text-slate-400 block mb-1 uppercase tracking-wider">2018</span>
+                  <h5 class="text-[13px] font-extrabold text-slate-800 group-hover:text-[#1E5D3F] transition-colors mb-1">PLD 2018 SC 123</h5>
+                  <p class="text-[11px] text-slate-500 font-medium">Police cannot refuse to register FIR.</p>
+                </div>
+                <div class="relative group cursor-default">
+                  <div class="absolute -left-[27px] top-1.5 w-4 h-4 rounded-full bg-emerald-100 border-4 border-white ring-1 ring-emerald-100 group-hover:scale-125 transition-transform z-10"></div>
+                  <span class="text-[11px] font-extrabold text-slate-400 block mb-1 uppercase tracking-wider">2020</span>
+                  <h5 class="text-[13px] font-extrabold text-slate-800 group-hover:text-[#1E5D3F] transition-colors mb-1">PLD 2020 SC 456</h5>
+                  <p class="text-[11px] text-slate-500 font-medium">Directions for registration of FIR.</p>
+                </div>
+                <div class="relative group cursor-default">
+                  <div class="absolute -left-[27px] top-1.5 w-4 h-4 rounded-full bg-emerald-100 border-4 border-white ring-1 ring-emerald-100 group-hover:scale-125 transition-transform z-10"></div>
+                  <span class="text-[11px] font-extrabold text-slate-400 block mb-1 uppercase tracking-wider">2023</span>
+                  <h5 class="text-[13px] font-extrabold text-slate-800 group-hover:text-[#1E5D3F] transition-colors mb-1">PLD 2023 SC 789</h5>
+                  <p class="text-[11px] text-slate-500 font-medium">Strengthening citizens' right to justice.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="p-8 rounded-[32px] bg-emerald-50/50 border border-emerald-100 relative overflow-hidden group shadow-sm shadow-emerald-900/5">
+              <div class="flex items-center gap-3 mb-6">
+                <i class="fa-regular fa-lightbulb text-[#1E5D3F] text-xl"></i>
+                <h3 class="font-extrabold text-[15px] text-[#1e293b]">What Should You Do Next?</h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3 text-[12px] text-slate-700 font-extrabold leading-relaxed">
+                  <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1 text-base"></i>
+                  Go to nearest Police Station.
+                </li>
+                <li class="flex items-start gap-3 text-[12px] text-slate-700 font-extrabold leading-relaxed">
+                  <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1 text-base"></i>
+                  Ask for written refusal if they deny.
+                </li>
+                <li class="flex items-start gap-3 text-[12px] text-slate-700 font-extrabold leading-relaxed">
+                  <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1 text-base"></i>
+                  File complaint to SP.
+                </li>
+                <li class="flex items-start gap-3 text-[12px] text-slate-700 font-extrabold leading-relaxed">
+                  <i class="fa-solid fa-circle-check text-[#1E5D3F] mt-1 text-base"></i>
+                  Approach Magistrate if needed.
+                </li>
+              </ul>
+              <div class="absolute -bottom-4 -right-4 opacity-[0.08] rotate-12 group-hover:rotate-45 transition-transform duration-700">
+                <i class="fa-solid fa-signs-post text-[120px]"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- guest avatar input removed (upload only via Create Account modal) -->
+      <!-- Hidden input for chat attachment -->
+      <input id="attach-input" type="file" accept=".pdf,.doc,.docx,.doc,.jpg,.jpeg,.png,.txt" class="hidden" />
+
+      <!-- Basic signup modal -->
+      <div id="signup-modal" class="hidden fixed inset-0 z-60 flex items-center justify-center bg-black/40">
+        <div class="bg-white rounded-2xl p-6 w-[440px] shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">Create Account</h3>
+              <p class="text-xs font-medium text-slate-500 mt-1">Add your profile photo like a normal web app account.</p>
+            </div>
+            <button id="signup-avatar-clear" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700">Reset</button>
+          </div>
+          <div class="flex items-center gap-4 mb-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 overflow-hidden flex items-center justify-center text-[#1E5D3F] shadow-sm">
+              <img id="signup-avatar-preview" alt="Profile preview" class="w-full h-full object-cover hidden" />
+              <i id="signup-avatar-placeholder" class="fa-solid fa-user text-2xl"></i>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-slate-700">Profile Photo</p>
+              <p class="text-xs text-slate-500 mt-1">PNG, JPG, GIF, or WEBP</p>
+              <button id="signup-avatar-upload-btn" type="button" class="mt-3 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 hover:border-emerald-200 hover:text-[#1E5D3F]">
+                <i class="fa-solid fa-camera text-[#1E5D3F]"></i>
+                Upload Photo
+              </button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <input id="signup-name" class="w-full border border-slate-100 rounded-lg px-3 py-2" placeholder="Full name" />
+            <input id="signup-email" class="w-full border border-slate-100 rounded-lg px-3 py-2" placeholder="Email address" />
+            <input id="signup-password" type="password" class="w-full border border-slate-100 rounded-lg px-3 py-2" placeholder="Password" />
+          </div>
+          <div class="mt-4 flex justify-end gap-2">
+            <button id="signup-cancel" class="px-4 py-2 rounded-lg border border-slate-100">Cancel</button>
+            <button id="signup-submit" class="px-4 py-2 rounded-lg bg-[#1E5D3F] text-white">Create Account</button>
+          </div>
+        </div>
+      </div>
+      <input id="signup-avatar-input" type="file" accept="image/*" class="hidden" />
+    </div>
+
+    <!-- Reference modal (opened when user clicks Read More on Legal References) -->
+    <div id="ref-modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+      <div class="bg-white rounded-2xl w-[900px] max-w-[95%] p-6 shadow-xl">
+        <div class="flex items-start justify-between mb-4">
+          <h3 id="ref-modal-title" class="text-lg font-extrabold text-slate-900">Reference</h3>
+          <button id="ref-modal-close" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">Close</button>
+        </div>
+        <div id="ref-modal-body" class="text-sm text-slate-700 leading-relaxed max-h-[60vh] overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <script src="app.js?v=6"></script>
+  </body>
+</html>

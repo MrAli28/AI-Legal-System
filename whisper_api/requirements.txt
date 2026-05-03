@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+python-multipart
+openai-whisper
+torch   # install suitable torch wheel for your machine (see README)
+# ffmpeg is required but not a pip package; install on OS

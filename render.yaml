@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-legal-companion
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: PORT
+        value: 5510
+      - key: LOCAL_ONLY
+        value: "true"
+      # Add your GROQ_API_KEY here if you have one
+      # - key: GROQ_API_KEY
+      #   value: your_key_here
